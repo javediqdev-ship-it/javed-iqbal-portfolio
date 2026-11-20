@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Javed Iqbal — WordPress Developer | Portfolio</title>
+<meta name="description" content="Javed Iqbal, WordPress Developer based in Texas, USA. Portfolio of 100 websites. Remote only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5;
+  --surface:#ffffff;
+  --ink:#16202e;
+  --muted:#5b6b7f;
+  --line:#dde3dd;
+  --navy:#12263f;
+  --navy-2:#1b3a5c;
+  --accent:#0f766e;
+  --accent-soft:#e6f2f0;
+  --gold:#b7791f;
+  --gold-soft:#fdf3e0;
+  --chip:#eef1ee;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e141d;
+    --surface:#16202e;
+    --ink:#eef2f5;
+    --muted:#a7b4c2;
+    --line:#2a3a4f;
+    --navy:#0b1828;
+    --navy-2:#12263f;
+    --accent:#2dd4bf;
+    --accent-soft:#123a36;
+    --gold:#e5b85c;
+    --gold-soft:#3a2f14;
+    --chip:#1b2a3d;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;font-size:16px}
+a{color:inherit}
+button,select,input{font:inherit}
+button,select,input[type="search"],input[type="password"]{min-height:44px}
+h1,h2,h3{font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.15;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* Password lock */
+.lock{position:fixed;inset:0;z-index:100;background:var(--navy);display:flex;align-items:center;justify-content:center;padding:20px}
+.lock-card{background:var(--surface);border-radius:16px;padding:30px 26px;max-width:380px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.lock-card .monogram{width:48px;height:48px;border-radius:11px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:"Libre Franklin",sans-serif;font-weight:800;font-size:17px;margin-bottom:16px}
+.lock-card h1{font-size:22px}
+.lock-card p{color:var(--muted);font-size:14.5px;margin:8px 0 18px}
+.lock-card label{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px}
+.lock-row{display:flex;gap:8px}
+.lock-row input{flex:1;min-width:0;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.lock-row button{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer}
+.lock-err{display:none;color:#b91c1c;font-size:14px;font-weight:600;margin:12px 0 0}
+@media (prefers-color-scheme: dark){.lock-err{color:#fca5a5}}
+/* Header */
+.site-head{background:var(--navy);color:#fff;padding:36px 0 30px}
+.site-head h1{font-size:clamp(30px,5vw,42px);font-weight:800;color:#fff}
+.site-head .role{font-size:clamp(17px,2.5vw,21px);font-weight:600;color:#cbd8e6;margin-top:6px}
+.head-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.head-meta span{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:#eef4fa;background:rgba(255,255,255,.06)}
+/* Controls */
+main{padding:26px 0 10px}
+.controls{position:sticky;top:0;z-index:40;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line)}
+.controls-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;padding:11px 14px 11px 40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.55}
+.controls select{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);max-width:100%}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:10px 14px;font-weight:600;font-size:14px;cursor:pointer;color:var(--muted);min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.result-line{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px 0 4px;flex-wrap:wrap}
+.result-line p{margin:0;font-weight:700;font-size:15px}
+.result-line button{background:none;border:0;color:var(--accent);font-weight:700;cursor:pointer;padding:10px 6px;text-decoration:underline;min-height:44px}
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:10px}
+.card-top{display:flex;align-items:flex-start;gap:12px}
+.avatar{flex:none;width:46px;height:46px;border-radius:11px;display:grid;place-items:center;font-family:"Libre Franklin",sans-serif;font-weight:800;font-size:15px;color:#fff;background:var(--navy-2)}
+.platform{margin-left:auto;flex:none;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.platform.custom{background:var(--gold-soft);color:var(--gold)}
+.card h3{font-size:17px;font-weight:700;word-break:break-word}
+.card h3 a{text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.domain{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;word-break:break-all}
+.domain:hover{text-decoration:underline}
+.meta{border-top:1px solid var(--line);padding-top:10px;margin-top:auto;display:grid;gap:5px;font-size:13.5px}
+.meta div{display:flex;gap:8px}
+.meta dt{color:var(--muted);flex:none;width:86px;font-weight:500}
+.meta dd{margin:0;font-weight:600}
+.empty{display:none;text-align:center;padding:44px 20px;border:1px dashed var(--line);border-radius:var(--radius);background:var(--surface);color:var(--muted)}
+.cat-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.cat-chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+.cat-chip b{background:var(--chip);border-radius:999px;padding:1px 8px;font-size:12.5px}
+.cat-chip:hover{border-color:var(--accent);color:var(--accent)}
+footer{padding:26px 0 40px;color:var(--muted);font-size:13.5px}
+footer .wrap{border-top:1px solid var(--line);padding-top:18px}
+@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}.controls{position:static}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}.lock-row{flex-direction:column}.lock-row button{width:100%}}
+@media print{.controls,.result-line button,.lock{display:none}.grid{grid-template-columns:1fr 1fr}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<div class="lock" id="lock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-card">
+    <span class="monogram" aria-hidden="true">JI</span>
+    <h1 id="lockTitle">Javed Iqbal — Portfolio</h1>
+    <p>This portfolio is password protected. Enter the password to view the websites.</p>
+    <form id="lockForm">
+      <label for="pw">Password</label>
+      <div class="lock-row">
+        <input type="password" id="pw" autocomplete="current-password" required>
+        <button type="submit">Unlock</button>
+      </div>
+      <p class="lock-err" id="lockErr">Incorrect password. Please try again.</p>
+    </form>
+  </div>
+</div>
+
+<div id="app" hidden>
+<header class="site-head">
+  <div class="wrap">
+    <h1>Javed Iqbal</h1>
+    <p class="role">WordPress Developer</p>
+    <div class="head-meta" aria-label="Details">
+      <span>Texas, USA</span>
+      <span>Remote Only</span>
+    </div>
+  </div>
+</header>
+
+<main id="portfolio">
+  <div class="wrap">
+    <div class="controls" role="search">
+      <div class="controls-row">
+        <label class="search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="search" id="q" placeholder="Search by site name or domain…" aria-label="Search sites">
+        </label>
+        <select id="cat" aria-label="Filter by category"><option value="">All Categories</option></select>
+        <div class="seg" role="group" aria-label="Filter by platform">
+          <button type="button" data-plat="" aria-pressed="true">All</button>
+          <button type="button" data-plat="WordPress" aria-pressed="false">WordPress</button>
+          <button type="button" data-plat="Custom Build" aria-pressed="false">Custom Build</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-line">
+      <p id="count" aria-live="polite">Showing 100 of 100 sites</p>
+      <button type="button" id="clear">Clear filters</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">
+      <strong>No sites match your search.</strong><br>Try a different name, domain, or clear the filters above.
+    </div>
+
+    <div class="cat-grid" id="catGrid" aria-label="Filter by category"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Javed Iqbal — WordPress Developer, Texas, USA</span>
+  </div>
+</footer>
+</div>
+
+<script>
+var EXPECTED_HASH="c861ccff473d670b11d6e530b0b1a300559db6dac3ddb9e400b682120ec43d3d";
+function sha256(ascii){
+  function rr(v,a){return (v>>>a)|(v<<(32-a));}
+  var mathPow=Math.pow,maxWord=mathPow(2,32),i,j,result="";
+  var words=[],asciiBitLength=ascii.length*8;
+  var hash=sha256.h=sha256.h||[],k=sha256.k=sha256.k||[];
+  var primeCounter=k.length,isComposite={};
+  for(var candidate=2;primeCounter<64;candidate++){
+    if(!isComposite[candidate]){
+      for(i=0;i<313;i+=candidate){isComposite[i]=candidate;}
+      hash[primeCounter]=(mathPow(candidate,.5)*maxWord)|0;
+      k[primeCounter++]=(mathPow(candidate,1/3)*maxWord)|0;
+    }
+  }
+  ascii+="\x80";
+  while(ascii.length%64-56) ascii+="\x00";
+  for(i=0;i<ascii.length;i++){
+    j=ascii.charCodeAt(i);if(j>>8) return sha256(unescape(encodeURIComponent(ascii)));
+    words[i>>2]|=j<<((3-i)%4)*8;
+  }
+  words[words.length]=(asciiBitLength/maxWord)|0;
+  words[words.length]=(asciiBitLength);
+  for(j=0;j<words.length;){
+    var w=words.slice(j,j+=16),oldHash=hash;
+    hash=hash.slice(0,8);
+    for(i=0;i<64;i++){
+      var w15=w[i-15],w2=w[i-2];
+      var a=hash[0],e=hash[4];
+      var temp1=hash[7]
+        +(rr(e,6)^rr(e,11)^rr(e,25))
+        +((e&hash[5])^((~e)&hash[6]))
+        +k[i]
+        +(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      var temp2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash=[(temp1+temp2)|0].concat(hash);
+      hash[4]=(hash[4]+temp1)|0;
+    }
+    for(i=0;i<8;i++){hash[i]=(hash[i]+oldHash[i])|0;}
+  }
+  for(i=0;i<8;i++){
+    for(j=3;j+1;j--){
+      var b=(hash[i]>>(j*8))&255;
+      result+=((b<16)?0:"")+b.toString(16);
+    }
+  }
+  return result;
+}
+var lockEl=document.getElementById("lock");
+var appEl=document.getElementById("app");
+function unlock(){
+  lockEl.style.display="none";
+  appEl.hidden=false;
+  try{sessionStorage.setItem("ji_portfolio_unlocked","1");}catch(e){}
+}
+var already=false;
+try{already=sessionStorage.getItem("ji_portfolio_unlocked")==="1";}catch(e){}
+if(already){unlock();}
+document.getElementById("lockForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var val=document.getElementById("pw").value;
+  if(sha256(val)===EXPECTED_HASH){unlock();}
+  else{document.getElementById("lockErr").style.display="block";document.getElementById("pw").value="";document.getElementById("pw").focus();}
+});
+</script>
+
+<script>
+var SITES = [
+{n:"Aledogolfcarts",d:"aledogolfcarts.com",c:"Art, Design & Culture",s:"Art Gallery & Exhibition",p:"Custom Build"},
+{n:"Bulwarkglobal",d:"bulwarkglobal.com",c:"Art, Design & Culture",s:"Art Gallery & Exhibition",p:"WordPress"},
+{n:"Lavidacharters",d:"lavidacharters.com",c:"Art, Design & Culture",s:"Art Gallery & Exhibition",p:"WordPress"},
+{n:"Thecartergroupllc",d:"thecartergroupllc.com",c:"Art, Design & Culture",s:"Art Gallery & Exhibition",p:"WordPress"},
+{n:"Autotitlesandbonds",d:"autotitlesandbonds.com",c:"Auto & Vehicles",s:"General Auto & Vehicles",p:"WordPress"},
+{n:"Bensautodetailingllc",d:"bensautodetailingllc.com",c:"Auto & Vehicles",s:"Auto Detailing & Tinting",p:"WordPress"},
+{n:"Ckluxedesign",d:"ckluxedesign.com",c:"Beauty & Personal Care",s:"Nail, Spa & Massage",p:"WordPress"},
+{n:"Emilygartistry",d:"emilygartistry.com",c:"Beauty & Personal Care",s:"Makeup & Cosmetics",p:"WordPress"},
+{n:"Retrorelicsaustin",d:"retrorelicsaustin.com",c:"Beauty & Personal Care",s:"General Beauty & Wellness",p:"WordPress"},
+{n:"180Leverageconstruction",d:"180leverageconstruction.com",c:"Construction & Renovation",s:"Remodeling & Renovation",p:"WordPress"},
+{n:"Adestatesandbuilder",d:"adestatesandbuilder.com",c:"Construction & Renovation",s:"Remodeling & Renovation",p:"WordPress"},
+{n:"Alphatreess",d:"alphatreess.com",c:"Construction & Renovation",s:"Landscaping & Lawn Care",p:"WordPress"},
+{n:"Auburnhomeservices",d:"auburnhomeservices.com",c:"Construction & Renovation",s:"General Construction",p:"WordPress"},
+{n:"Cimplehome",d:"cimplehome.com",c:"Construction & Renovation",s:"Roofing",p:"WordPress"},
+{n:"Prestigeconstructionwa",d:"prestigeconstructionwa.com",c:"Construction & Renovation",s:"Remodeling & Renovation",p:"WordPress"},
+{n:"Saintvilgroup",d:"saintvilgroup.com",c:"Construction & Renovation",s:"Remodeling & Renovation",p:"WordPress"},
+{n:"Thermalengineeringsolutions",d:"thermalengineeringsolutions.com",c:"Construction & Renovation",s:"General Construction",p:"WordPress"},
+{n:"Whiteroseconstruction",d:"whiteroseconstruction.com",c:"Construction & Renovation",s:"Remodeling & Renovation",p:"WordPress"},
+{n:"Fruity Tees Native Wear",d:"fruity-tees.com",c:"E-Commerce & Retail",s:"Fashion & Apparel",p:"WordPress"},
+{n:"Cognitrex",d:"cognitrex.com",c:"Education & Training",s:"General Education",p:"WordPress"},
+{n:"Hanadhanji",d:"hanadhanji.com",c:"Education & Training",s:"General Education",p:"WordPress"},
+{n:"Nol360Services",d:"nol360services.com",c:"Education & Training",s:"General Education",p:"WordPress"},
+{n:"Astrafifo",d:"astrafifo.com",c:"Energy & Environment",s:"Oil, Gas & Mining",p:"Custom Build"},
+{n:"Petronortemx",d:"petronortemx.com",c:"Energy & Environment",s:"Oil, Gas & Mining",p:"WordPress"},
+{n:"C Locksymposium",d:"c-locksymposium.com",c:"Events & Entertainment",s:"Sports & Recreation",p:"WordPress"},
+{n:"Professordink",d:"professordink.com",c:"Events & Entertainment",s:"Sports & Recreation",p:"WordPress"},
+{n:"Families Who Travel",d:"familieswhotravel.com",c:"Events & Hospitality",s:"Travel & Tourism",p:"WordPress"},
+{n:"Lauren and Conor",d:"lauren-and-conor.com",c:"Events & Hospitality",s:"Weddings",p:"WordPress"},
+{n:"Alta Cfo",d:"alta-cfo.com",c:"Finance & Investment",s:"Accounting & Bookkeeping",p:"WordPress"},
+{n:"Altreofinance",d:"altreofinance.com",c:"Finance & Investment",s:"General Financial Services",p:"WordPress"},
+{n:"Primecapitalgrp",d:"primecapitalgrp.com",c:"Finance & Investment",s:"General Financial Services",p:"WordPress"},
+{n:"Vantexinvest",d:"vantexinvest.com",c:"Finance & Investment",s:"Mortgage & Lending",p:"WordPress"},
+{n:"Vitalacct",d:"vitalacct.com",c:"Finance & Investment",s:"Accounting & Bookkeeping",p:"WordPress"},
+{n:"Koapilates",d:"koapilates.com",c:"Fitness & Wellness",s:"Yoga & Mindfulness",p:"WordPress"},
+{n:"Loveisvirtue",d:"loveisvirtue.com",c:"Fitness & Wellness",s:"General Fitness & Wellness",p:"WordPress"},
+{n:"Foodfreshnesscard",d:"foodfreshnesscard.com",c:"Food & Beverage",s:"Restaurant & Cafe",p:"WordPress"},
+{n:"Kjscruisewave",d:"kjscruisewave.com",c:"Food & Beverage",s:"General Food & Beverage",p:"WordPress"},
+{n:"Louisville Injury Rehab",d:"louinjuryrehab.com",c:"Health & Wellness",s:"Medical & Dental",p:"WordPress"},
+{n:"SAMIO",d:"samiosystems.com",c:"Health & Wellness",s:"Healthcare Technology",p:"WordPress"},
+{n:"Aacarepharmacy",d:"aacarepharmacy.com",c:"Healthcare & Medical",s:"Pharmacy & Compounding",p:"WordPress"},
+{n:"Aceofarches",d:"aceofarches.com",c:"Healthcare & Medical",s:"Dental & Orthodontics",p:"WordPress"},
+{n:"Affirmhealthgroup",d:"affirmhealthgroup.com",c:"Healthcare & Medical",s:"General Medical & Wellness",p:"WordPress"},
+{n:"Angelscarefamily",d:"angelscarefamily.com",c:"Healthcare & Medical",s:"Home Health & Elder Care",p:"WordPress"},
+{n:"Bmwlawyer",d:"bmwlawyer.com",c:"Healthcare & Medical",s:"General Medical & Wellness",p:"WordPress"},
+{n:"Iaomindbodyhealth",d:"iaomindbodyhealth.com",c:"Healthcare & Medical",s:"General Medical & Wellness",p:"WordPress"},
+{n:"Intersectionhealthcare",d:"intersectionhealthcare.com",c:"Healthcare & Medical",s:"General Medical & Wellness",p:"WordPress"},
+{n:"411Plumber",d:"411plumber.com",c:"Home Services",s:"Plumbing & Drainage",p:"WordPress"},
+{n:"4Servllc",d:"4servllc.com",c:"Home Services",s:"Smart Home & AV Integration",p:"WordPress"},
+{n:"Aamedicaltransportation",d:"aamedicaltransportation.com",c:"Home Services",s:"Electrical Services",p:"WordPress"},
+{n:"Adfamilyplumbingca",d:"adfamilyplumbingca.com",c:"Home Services",s:"Plumbing & Drainage",p:"WordPress"},
+{n:"Appliedflooring",d:"appliedflooring.com",c:"Home Services",s:"Flooring & Tiling",p:"Custom Build"},
+{n:"Northlakehandymanservices",d:"northlakehandymanservices.com",c:"Home Services",s:"General Home Services",p:"WordPress"},
+{n:"3Efrance",d:"3efrance.com",c:"Import, Export & Trade",s:"International Trade & Distribution",p:"WordPress"},
+{n:"Bindralawgroup",d:"bindralawgroup.com",c:"Legal & Compliance",s:"General Legal Services",p:"WordPress"},
+{n:"Ijnlegalsupport",d:"ijnlegalsupport.com",c:"Legal & Compliance",s:"Compliance & Arbitration",p:"WordPress"},
+{n:"Washingtonstrategygroup",d:"washingtonstrategygroup.com",c:"Legal & Compliance",s:"General Legal Services",p:"WordPress"},
+{n:"Adverrmarketing",d:"adverrmarketing.com",c:"Marketing, Creative & Media",s:"Digital Marketing Agency",p:"WordPress"},
+{n:"Brandboxteam",d:"brandboxteam.com",c:"Marketing, Creative & Media",s:"Branding & Design Agency",p:"WordPress"},
+{n:"Brandmagi",d:"brandmagi.com",c:"Marketing, Creative & Media",s:"Digital Marketing Agency",p:"WordPress"},
+{n:"Chapteravenueproductions",d:"chapteravenueproductions.com",c:"Marketing, Creative & Media",s:"Film & Video Production",p:"WordPress"},
+{n:"Jiacreativestudios",d:"jiacreativestudios.com",c:"Marketing, Creative & Media",s:"Photography",p:"WordPress"},
+{n:"Tissoh",d:"tissoh.com",c:"Marketing, Creative & Media",s:"Branding & Design Agency",p:"WordPress"},
+{n:"BeingEgypt Cares",d:"beingegyptcares.org",c:"Non-Profit & Community",s:"Charity Organization",p:"WordPress"},
+{n:"Blackhomesteaderconference",d:"blackhomesteaderconference.com",c:"Nonprofit & Community",s:"Community & Advocacy Groups",p:"WordPress"},
+{n:"Milestrongfoundation",d:"milestrongfoundation.com",c:"Nonprofit & Community",s:"Community & Advocacy Groups",p:"WordPress"},
+{n:"Ateliercowovb",d:"ateliercowovb.com",c:"Other",s:"Needs Review",p:"WordPress"},
+{n:"Luckypawsusa",d:"luckypawsusa.com",c:"Pet Services",s:"General Pet Services",p:"WordPress"},
+{n:"Almimar Advisory Group",d:"almimar-group.com",c:"Professional Services",s:"Consulting",p:"WordPress"},
+{n:"Everlight Advisory Group, LLC",d:"everlightadvisory.com",c:"Professional Services",s:"Consulting",p:"WordPress"},
+{n:"Legacy Advisory Collective",d:"1legacyac.com",c:"Professional Services",s:"Consulting",p:"WordPress"},
+{n:"TrueBooks Bookkeeping Services",d:"truebooksbookkeeping.com",c:"Professional Services",s:"Accounting & Finance",p:"WordPress"},
+{n:"Asrdistribution",d:"asrdistribution.com",c:"Professional Services & Consulting",s:"General Consulting",p:"WordPress"},
+{n:"Desaisolutions",d:"desaisolutions.com",c:"Professional Services & Consulting",s:"General Consulting",p:"WordPress"},
+{n:"Falcon1Consultancy",d:"falcon1consultancy.com",c:"Professional Services & Consulting",s:"General Consulting",p:"WordPress"},
+{n:"Falconsource",d:"falconsource.com",c:"Professional Services & Consulting",s:"General Consulting",p:"WordPress"},
+{n:"Gentryeliteconsulting",d:"gentryeliteconsulting.com",c:"Professional Services & Consulting",s:"General Consulting",p:"WordPress"},
+{n:"Joynersgroup",d:"joynersgroup.com",c:"Professional Services & Consulting",s:"General Consulting",p:"WordPress"},
+{n:"Libertytowerservices",d:"libertytowerservices.com",c:"Professional Services & Consulting",s:"General Consulting",p:"WordPress"},
+{n:"Minacorpadvisors",d:"minacorpadvisors.com",c:"Professional Services & Consulting",s:"Regulatory & Compliance Consulting",p:"WordPress"},
+{n:"Southeastern Land Solutions",d:"southeasternlandsolutions.com",c:"Real Estate",s:"Land Services",p:"WordPress"},
+{n:"Apollo Ltd",d:"apollo-ltd.co.uk",c:"Real Estate & Property",s:"Residential Real Estate",p:"WordPress"},
+{n:"Builderscaled",d:"builderscaled.com",c:"Real Estate & Property",s:"Residential Real Estate",p:"Custom Build"},
+{n:"Cesuites",d:"cesuites.com",c:"Real Estate & Property",s:"Commercial Real Estate",p:"WordPress"},
+{n:"Sk Rec",d:"sk-rec.com",c:"Real Estate & Property",s:"Commercial Real Estate",p:"Custom Build"},
+{n:"Ecfranchisegroup",d:"ecfranchisegroup.com",c:"Retail & E-Commerce",s:"General Retail & E-Commerce",p:"WordPress"},
+{n:"Smilescorerestore",d:"smilescorerestore.com",c:"Retail & E-Commerce",s:"General Retail & E-Commerce",p:"WordPress"},
+{n:"Therosebird",d:"therosebird.com",c:"Retail & E-Commerce",s:"General Retail & E-Commerce",p:"WordPress"},
+{n:"Aratms",d:"aratms.com",c:"Security & Defense",s:"General Security & Safety",p:"WordPress"},
+{n:"Thegaragedoorguardians",d:"thegaragedoorguardians.com",c:"Security & Defense",s:"Physical Security Services",p:"WordPress"},
+{n:"Fish Bueno",d:"fishbueno.com",c:"Sports & Recreation",s:"Fishing",p:"WordPress"},
+{n:"Bluebonnetcabling",d:"bluebonnetcabling.com",c:"Technology & IT",s:"General Technology",p:"WordPress"},
+{n:"Completebuildingtech",d:"completebuildingtech.com",c:"Technology & IT",s:"General Technology",p:"WordPress"},
+{n:"Electronic Waste Explorer",d:"electronicwasteexplorer.com",c:"Technology & IT",s:"Recycling & Waste Management",p:"WordPress"},
+{n:"Lctservice",d:"lctservice.com",c:"Technology & IT",s:"General Technology",p:"Custom Build"},
+{n:"Persepta",d:"persepta.com",c:"Technology & IT",s:"General Technology",p:"WordPress"},
+{n:"Technetiumtx",d:"technetiumtx.com",c:"Technology & IT",s:"General Technology",p:"WordPress"},
+{n:"2Fastlogistics",d:"2fastlogistics.com",c:"Transportation & Logistics",s:"Airport & Shuttle Services",p:"WordPress"},
+{n:"Interamericants",d:"interamericants.com",c:"Transportation & Logistics",s:"Airport & Shuttle Services",p:"WordPress"},
+{n:"Grottofinder",d:"grottofinder.com",c:"Travel & Tourism",s:"General Travel & Tourism",p:"WordPress"},
+{n:"Wellappointedtravelgroup",d:"wellappointedtravelgroup.com",c:"Travel & Tourism",s:"Tours & Experiences",p:"WordPress"}
+];
+var COLORS=["#12263f","#0f766e","#7c3aed","#b45309","#065f46","#9d174d","#1e40af","#854d0e","#374151","#0e7490"];
+function initials(name){
+  var clean=name.replace(/[^A-Za-z0-9 ]/g," ").trim();
+  var parts=clean.split(/\s+/);
+  if(parts.length>=2) return (parts[0].charAt(0)+parts[1].charAt(0)).toUpperCase();
+  return clean.slice(0,2).toUpperCase();
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+var grid=document.getElementById("grid");
+var countEl=document.getElementById("count");
+var emptyEl=document.getElementById("empty");
+var qEl=document.getElementById("q");
+var catEl=document.getElementById("cat");
+var plat="";
+var cats={};
+SITES.forEach(function(s){cats[s.c]=(cats[s.c]||0)+1;});
+Object.keys(cats).sort().forEach(function(c){
+  var o=document.createElement("option");o.value=c;o.textContent=c+" ("+cats[c]+")";catEl.appendChild(o);
+});
+var catGrid=document.getElementById("catGrid");
+Object.keys(cats).sort().forEach(function(c){
+  var b=document.createElement("button");b.type="button";b.className="cat-chip";
+  b.innerHTML=esc(c)+" <b>"+cats[c]+"</b>";
+  b.addEventListener("click",function(){catEl.value=c;render();document.getElementById("portfolio").scrollIntoView({behavior:"smooth"});});
+  catGrid.appendChild(b);
+});
+function render(){
+  var q=qEl.value.trim().toLowerCase();
+  var cat=catEl.value;
+  var list=SITES.filter(function(s){
+    if(cat && s.c!==cat) return false;
+    if(plat && s.p!==plat) return false;
+    if(q && (s.n.toLowerCase().indexOf(q)===-1 && s.d.toLowerCase().indexOf(q)===-1 && s.s.toLowerCase().indexOf(q)===-1)) return false;
+    return true;
+  });
+  countEl.textContent="Showing "+list.length+" of 100 sites"+(cat?" — "+cat:"")+(plat?" — "+plat:"");
+  emptyEl.style.display=list.length?"none":"block";
+  grid.innerHTML=list.map(function(s,i){
+    var col=COLORS[(s.c.length+i)%COLORS.length];
+    return '<article class="card">'
+      +'<div class="card-top"><span class="avatar" style="background:'+col+'" aria-hidden="true">'+esc(initials(s.n))+'</span>'
+      +'<span class="platform'+(s.p==="Custom Build"?" custom":"")+'">'+esc(s.p)+'</span></div>'
+      +'<h3><a href="https://'+esc(s.d)+'" target="_blank" rel="noopener">'+esc(s.n)+'</a></h3>'
+      +'<a class="domain" href="https://'+esc(s.d)+'" target="_blank" rel="noopener">'+esc(s.d)+' <span aria-hidden="true">↗</span></a>'
+      +'<dl class="meta"><div><dt>Category</dt><dd>'+esc(s.c)+'</dd></div>'
+      +'<div><dt>Subcategory</dt><dd>'+esc(s.s)+'</dd></div>'
+      +'<div><dt>Platform</dt><dd>'+esc(s.p)+'</dd></div></dl>'
+      +'</article>';
+  }).join("");
+}
+qEl.addEventListener("input",render);
+catEl.addEventListener("change",render);
+document.querySelectorAll(".seg button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed","false");});
+    b.setAttribute("aria-pressed","true");plat=b.getAttribute("data-plat");render();
+  });
+});
+document.getElementById("clear").addEventListener("click",function(){
+  qEl.value="";catEl.value="";plat="";
+  document.querySelectorAll(".seg button").forEach(function(x,i){x.setAttribute("aria-pressed",i===0?"true":"false");});
+  render();
+});
+render();
+</script>
+</body>
+</html>
